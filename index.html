@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof of Work</title>
+<meta name="claude:search" content="A personal 2026 year in review told as a builder's changelog. Visitors filter the year's projects by kind, tap each one to reveal what it taught, and build a 2027 wishlist. Black and white with a mint accent, like a release notes page or a Spotify Wrapped for side projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--mute:light-dark(#555,#aaa);--line:light-dark(#e4e4e4,#262626);--mint:#b8f5d0;--mi:light-dark(#0b0b0b,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:88vh}
+.field{background:var(--mint);color:#0b0b0b;padding:48px 32px;display:flex;flex-direction:column;justify-content:space-between}
+.field .big{font-size:clamp(96px,20vw,240px);font-weight:700;letter-spacing:-.04em}
+.field p{max-width:28em;font-size:17px}
+.hero{padding:48px 32px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+h1{font-size:clamp(34px,5vw,52px)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:12px}
+.stats b{display:block;font:700 40px/1 "Space Grotesk",sans-serif}
+.stats span{color:var(--mute);font-size:14px}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:8px;align-items:end;height:70px}
+.strip i{border-radius:4px;background:var(--mint);display:flex;align-items:flex-end;justify-content:center;font:600 11px Inter;color:#0b0b0b;padding-bottom:3px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+.lede{color:var(--mute);max-width:40em;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:230px;transition:background .2s}
+.card:focus-visible{outline:3px solid var(--mi);outline-offset:3px}
+.card small{color:var(--mute);font-size:13px}
+.card h3{font-size:24px}
+.card .lesson{display:none;font-weight:600}
+.card.open{background:var(--mint);color:#0b0b0b;border-color:var(--mint)}
+.card.open small{color:#0b0b0b}
+.card.open .what{display:none}.card.open .lesson{display:block}
+.card em{margin-top:auto;font-style:normal;font-size:13px;color:var(--mute)}
+.card.open em{color:#0b0b0b}
+.tl{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:6em minmax(0,1fr);gap:16px;align-items:center}
+.row span{font:600 14px Inter;color:var(--mute)}
+.bar{background:var(--ink);color:var(--bg);border-radius:6px;padding:8px 12px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.hi{background:var(--mint);color:#0b0b0b}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+input{flex:1 1 220px;font:16px Inter;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button.go{font:600 16px Inter;padding:12px 20px;min-height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer}
+input:focus-visible,button:focus-visible{outline:3px solid var(--mi);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:15px Inter;padding:10px 14px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--mint);color:#0b0b0b;border-color:var(--mint)}
+footer{background:var(--mint);color:#0b0b0b;padding:56px 0}
+footer h2{margin-bottom:8px}
+footer a{color:#0b0b0b;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:760px){header{grid-template-columns:1fr;min-height:0}.card{min-height:0}.row{grid-template-columns:1fr;gap:4px}.bar{width:100%!important;white-space:normal}.field,.hero{padding:36px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header>
+ <div class="field">
+  <div>Proof of Work · my 2026 year in review</div>
+  <div class="big">2026</div>
+  <p>A year of building between classes at Northeastern: payment ledgers, LLM agents, data platforms, a Raft cluster, Mac apps and a pile of tools for my own job hunt.</p>
+ </div>
+ <div class="hero">
+  <h1>30 projects in one year, from MLOps labs to a database written from scratch.</h1>
+  <div class="stats">
+   <div><b>30</b><span>projects and labs built</span></div>
+   <div><b>5</b><span>storage and distributed systems, incl. Raft and an LSM tree</span></div>
+   <div><b>4</b><span>Mac and mobile apps</span></div>
+   <div><b>6</b><span>tools for my own job hunt</span></div>
+  </div>
+  <div class="strip" id="strip" aria-label="New projects started each month"></div>
+ </div>
+</header>
+
+<section><div class="w">
+ <h2>The builds</h2>
+ <p class="lede">Filter by kind, then tap a card to flip it from what I made to what it taught me.</p>
+ <div class="chips" id="tabs" style="margin-bottom:20px"></div>
+ <div class="grid" id="cards"></div>
+</div></section>
+
+<section><div class="w">
+ <h2>How the year moved</h2>
+ <p class="lede">What had my attention, season by season.</p>
+ <div class="tl" id="tl"></div>
+</div></section>
+
+<section><div class="w">
+ <h2>Your turn: what should I build in 2027?</h2>
+ <p class="lede">Pick the ideas you'd use, or add your own. Your picks stay in your browser.</p>
+ <form id="f"><input id="idea" maxlength="60" placeholder="An app that…" aria-label="Your idea"><button class="go">Add idea</button></form>
+ <div class="chips" id="chips"></div>
+</div></section>
+
+<footer><div class="w">
+ <h2>Thanks for scrolling through 2026.</h2>
+ <p>Code for these lives on <a href="https://github.com/SmritiReddyy">github.com/SmritiReddyy</a>. Say hi if any of it sparks an idea.</p>
+</div></footer>
+
+<script>{
+const P=[
+ ["Jan–Apr","Systems","MLOps labs","Six labs on Docker, TensorFlow, experiment tracking and pipelines.","Training the model is the small part. Shipping and watching it is the job."],
+ ["Apr","Systems","AWS with OpenTofu","Linked AWS resources deployed as code for Cloud Computing.","If it isn't in code, it can't be rebuilt at 2 a.m."],
+ ["Feb","Systems","Argus","Self-hosted observability: Kafka ingest, Spark Streaming, Isolation Forest anomaly detection.","Alerts only matter if someone trusts them, so tune for few false alarms."],
+ ["Mar","Web","CourtAccess","A front end and back end for making court services easier to reach.","Accessibility is a feature you design in, not one you bolt on."],
+ ["Mar","Systems","Secure payment microservices","Payment services split apart with security at every hop.","Each service boundary is also a trust boundary."],
+ ["Jun","Systems","NexLedger","Event-sourced payment ledger with CQRS, sagas and XGBoost fraud scoring.","Make double-charging impossible by design, then try hard to break it."],
+ ["Oct","Systems","raft-kv","A 5-node C++20 key-value store with Raft from scratch, checked under crashes and partitions.","Distributed bugs hide in timing. Only a linearizability checker finds them."],
+ ["Dec","Systems","strata","Crash-safe LSM-tree key-value store in Go with a Redis-compatible server.","Databases stop being magic once you write your own write-ahead log."],
+ ["Jul","Data","Lodestar","Batch ELT platform: Airflow, dbt, BigQuery/DuckDB, Great Expectations.","Data tests are unit tests for numbers people make decisions with."],
+ ["Aug","Data","Tideline","CDC streaming lakehouse: Debezium, Kafka, Spark Structured Streaming, Delta Lake.","Streaming is easy until you need exactly-once."],
+ ["May","Data","Flight delays analytics","Analysis of what really makes flights late.","The best chart answers one question and nothing else."],
+ ["Feb","Data","Retail retention dashboard","A dashboard tracking which customers come back.","Retention tells you more than revenue does."],
+ ["Jun","AI","Meridian","Multi-agent research assistant on Claude and LangGraph that plans, retrieves, critiques and cites.","An agent that checks its own work beats a bigger model that doesn't."],
+ ["May","AI","ContractPilot","Contract lifecycle platform with AI risk analysis, e-signatures and tamper detection.","AI is the hook; audit trails are what make people trust it."],
+ ["Jun","Web","TrustPaws","Pet grooming transparency platform with live appointment tracking for pet parents.","Showing people what's happening builds more trust than any promise."],
+ ["Spring","Web","VM Portal","A simplified vCenter-style web app for managing virtual machines.","Designing for one real user is harder, and better, than designing for 'users'."],
+ ["Sep","Web","Portfolio site","Next.js portfolio connected to GitHub, mirrored on GitHub Pages.","Your own site is the one project that's never finished."],
+ ["Oct","Apps","Pocket","The Mac notch pops open into a scratchpad, reminders, clipboard and timers.","Small, always-there tools get used more than big ones."],
+ ["Fall","Apps","Tickd","A macOS habit tracker that works like a game, fully offline.","Privacy is easiest when there's no server at all."],
+ ["Sep","Apps","Loom","Flutter app for tracking habits and calories.","Cross-platform still means testing on every platform."],
+ ["Dec","Apps","Notch and menu bar forks","Contributions to Boring Notch and Thaw.","Reading other people's code closely is the fastest way to learn a platform."],
+ ["Nov","Job hunt","Skimulator","Shows how an applicant tracking system skims your resume. FastAPI + React.","Fourteen daily pushes beat one big weekend."],
+ ["May","Job hunt","eat-pray-apply","Job application tracker with activity rings and a contribution heatmap.","Turning a grind into streaks makes it bearable."],
+ ["Fall","Job hunt","Referral Radar","Dashboard that turns LinkedIn connections into referral leads.","Your network is data. Sorting it well is half the job search."],
+ ["All year","Job hunt","Job apply agent","An assistant workflow for applications, with me approving every send.","Automation is best when a human signs off at the important step."],
+ ["Mar","Job hunt","Form filler & job tracker","A form-filling helper and a private tracker for applications.","Automate the boring 80% so the 20% gets your attention."]
+];
+const C=['All','Systems','Data','AI','Web','Apps','Job hunt'];let cat='All';
+const tabs=document.getElementById('tabs'),cards=document.getElementById('cards');
+const show=()=>{tabs.innerHTML=C.map(c=>`<button data-c="${c}" class="${c===cat?'on':''}" aria-pressed="${c===cat}">${c}</button>`).join('');
+cards.innerHTML=P.filter(p=>cat==='All'||p[1]===cat).map(p=>`<button class="card" aria-pressed="false"><small>${p[0]} · ${p[1]}</small><h3>${p[2]}</h3><div class="what">${p[3]}</div><div class="lesson">${p[4]}</div><em>Tap to flip</em></button>`).join('')};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;show()}});
+cards.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const o=c.classList.toggle('open');c.setAttribute('aria-pressed',o);c.querySelector('em').textContent=o?'Tap to flip back':'Tap to flip'});
+show();
+const M='JFMAMJJASOND'.split(''),N=[2,5,6,1,3,3,1,1,3,2,1,3];
+document.getElementById('strip').innerHTML=M.map((m,i)=>`<i style="height:${18+N[i]*8}px;align-self:end" title="${N[i]} started">${m}</i>`).join('');
+const T=[["Jan–Apr","MLOps, cloud and Argus observability",55],["Mar","CourtAccess, payments and job-hunt tools",45],["May–Jun","NexLedger, Meridian, ContractPilot, TrustPaws",95,1],["Jul–Aug","Data platforms: Lodestar and Tideline",50],["Sep–Oct","Mac and mobile apps, raft-kv",70,1],["Nov–Dec","Skimulator, strata, open-source forks",65,1]];
+document.getElementById('tl').innerHTML=T.map(t=>`<div class="row"><span>${t[0]}</span><div class="bar${t[3]?' hi':''}" style="width:${t[2]}%">${t[1]}</div></div>`).join('');
+const K='yir26-ideas',D=["A study-group scheduler","A Go tutorial built on strata","Raft on top of strata","Pocket for iPhone"];
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||{ideas:D,on:[]};
+const ch=document.getElementById('chips');
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const draw=()=>{ch.innerHTML=S.ideas.map((x,i)=>`<button data-i="${i}" class="${S.on.includes(x)?'on':''}" aria-pressed="${S.on.includes(x)}">${esc(x)}</button>`).join('')};
+ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=S.ideas[b.dataset.i];S.on=S.on.includes(x)?S.on.filter(y=>y!==x):[...S.on,x];save();draw()});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('idea').value.trim();if(v&&!S.ideas.includes(v)){S.ideas.push(v);S.on.push(v);save();draw()}document.getElementById('idea').value=''});
+draw();
+}</script>
+</body></html>
